@@ -1899,12 +1899,13 @@ d.getElementById('vgF1').addEventListener('submit',function(e){e.preventDefault(
 d.getElementById('vgAgain').onclick=function(){vT=null;gStep(1);gSend()};
 d.getElementById('vgBack').onclick=function(){vT=null;gStep(1)};
 gC.addEventListener('input',function(){gC.value=gC.value.replace(/\D/g,'').slice(0,6);gErr.textContent='';if(gC.value.length===6)d.getElementById('vgF2').requestSubmit()});
-d.getElementById('vgF2').addEventListener('submit',function(e){e.preventDefault();var code=gC.value.replace(/\D/g,'');if(code.length!==6){gErr.textContent='Γράψτε και τα 6 ψηφία του κωδικού.';return}
+var pPend=false;function prime(){var pv=d.getElementById('vid');if(!pv||!pv.paused)return;pPend=true;try{pv.muted=true;var q=pv.play();if(q&&q.then)q.then(function(){if(pPend){pv.pause();pv.currentTime=0}pv.muted=false}).catch(function(){pv.muted=false});else{pv.pause();pv.muted=false}}catch(x){pv.muted=false}}   // inside the tap: lets the video start by itself after the code is checked (Safari/iPhone)
+d.getElementById('vgF2').addEventListener('submit',function(e){e.preventDefault();prime();var code=gC.value.replace(/\D/g,'');if(code.length!==6){gErr.textContent='Γράψτε και τα 6 ψηφία του κωδικού.';return}
   var b=d.getElementById('vgB2');b.disabled=true;b.textContent='Ελέγχουμε…';
   vpost({action:'check',token:vT,code:code,purpose:'video'}).then(function(j){
     try{localStorage.setItem(VK,JSON.stringify({email:j.email,verified:j.verified||'',at:Date.now()}))}catch(e){}
     var fe=d.getElementById('f-email');if(fe&&!fe.value)fe.value=j.email;
-    gClose();lockUi();var n=vNext;vNext=null;n&&n()})
+    gClose();lockUi();pPend=false;var vv=d.getElementById('vid');if(vv)vv.muted=false;var n=vNext;vNext=null;n&&n()})
     .catch(gFail).then(function(){b.disabled=false;b.textContent='Δείτε το βίντεο'})});
 var qv=qs.get('video');
 if(qv&&/^https:\/\//.test(qv))showVideo({src:qv,chapters:[{t:0,title:'Δοκιμή'}]});

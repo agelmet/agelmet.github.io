@@ -1212,10 +1212,67 @@ html.light .add.on{border-color:var(--ac);background:linear-gradient(170deg,colo
 html.light .addt{background:rgba(10,127,176,.06);border-color:rgba(10,127,176,.2)}html.light .addt span{color:var(--ink-2)}html.light .addt b{color:var(--ink)}
 html.light .bump{border-color:rgba(10,127,176,.35);background:rgba(10,127,176,.04)}html.light .bump .bh,html.light .bi b,html.light .bi .bp{color:var(--ink)}
 html.light .bi small{color:var(--muted)}html.light .bi+.bi{border-top-color:var(--line)}html.light .bi .ba{background:var(--ad);color:#fff}
+
+/* ===== v10 — e-mail code before the video (29 Nov 2026) ===== */
+.vlock{font-style:normal;position:absolute;left:50%;bottom:48px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(5,8,12,.55);border:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap}
+.vlock svg{width:15px;height:15px;color:#8BE0FC}.vlock[hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vg[hidden]{display:none}
+.vg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;background:rgba(3,6,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:vgIn .25s ease}
+@keyframes vgIn{from{opacity:0}to{opacity:1}}
+.vg-card{position:relative;width:min(440px,100%);padding:30px 26px 24px;border-radius:24px;background:linear-gradient(170deg,#0f1722,#080c12);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px -20px rgba(0,0,0,.7);text-align:center;color:#fff;animation:vgUp .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes vgUp{from{transform:translateY(14px) scale(.98);opacity:.4}to{transform:none;opacity:1}}
+.vg-x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.65);cursor:pointer}
+.vg-x svg{width:20px;height:20px}.vg-x:hover{background:rgba(255,255,255,.08);color:#fff}
+.vg-ic{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:#47C8F5;color:#050608;box-shadow:0 0 0 8px rgba(71,200,245,.15)}
+.vg-ic svg{width:24px;height:24px;margin-left:3px}
+.vg-s{display:none}.vg-s.on{display:block}
+.vg h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.vg p{margin-top:8px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.75)}
+.vg form{display:grid;gap:10px;margin-top:18px}
+.vg input{width:100%;height:52px;padding:0 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:17px;outline:none}
+.vg input:focus{border-color:#47C8F5;box-shadow:0 0 0 4px rgba(71,200,245,.18)}
+.vg .vg-code{text-align:center;font-size:28px;font-weight:800;letter-spacing:.38em;padding-left:calc(16px + .38em)}
+.vg .btn{width:100%;height:52px;justify-content:center}
+.vg-n{display:block;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.55)}
+.vg-l{display:flex;justify-content:center;gap:8px;margin-top:14px;font-size:14px;color:rgba(255,255,255,.4)}
+.vg-l button{border:0;background:none;color:#8BE0FC;font:inherit;font-weight:700;cursor:pointer;padding:6px 4px}
+.vg-e{margin-top:12px;min-height:20px;font-size:14px;font-weight:700;color:#ff8a95}
+body.vg-on{overflow:hidden}
+html.light .vg-card{background:#fff;color:var(--ink);border-color:var(--line-2)}
+html.light .vg p{color:var(--ink-3)}html.light .vg-n{color:var(--muted)}
+html.light .vg input{background:#f6f8fb;border-color:var(--line-2);color:var(--ink)}
+html.light .vg-x{color:var(--muted)}html.light .vg-x:hover{background:#f1f4f8;color:var(--ink)}
+html.light .vg-l{color:var(--muted)}html.light .vg-l button{color:#0a7fb0}html.light .vg-e{color:#c62839}
+@media (max-width:640px){.vlock{bottom:40px;font-size:11.5px}.vg{place-items:end center;padding:0}.vg-card{border-radius:24px 24px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.vg,.vg-card{animation:none}}
 </style>
 </head>
 <body>
-<div class="demo" id="demo" hidden><b>Δοκιμαστική προβολή</b> · σε αυτή τη διεύθυνση τίποτα δεν στέλνεται και τίποτα δεν αποθηκεύεται.</div>
+<div class="vg" id="vgate" hidden role="dialog" aria-modal="true" aria-labelledby="vgT">
+  <div class="vg-card">
+    <button class="vg-x" type="button" id="vgX" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <span class="vg-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2a1 1 0 0 0 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg></span>
+    <div class="vg-s on" id="vg1">
+      <h3 id="vgT">Δείτε το βίντεο</h3>
+      <p>Γράψτε το e-mail σας και σας στέλνουμε αμέσως έναν κωδικό 6 ψηφίων. Με αυτόν ανοίγει το βίντεο.</p>
+      <form id="vgF1" novalidate><label class="vh" for="vgE">E-mail</label>
+        <input id="vgE" type="email" inputmode="email" autocomplete="email" placeholder="onoma@email.gr" required>
+        <button class="btn" type="submit" id="vgB1">Στείλτε μου τον κωδικό</button></form>
+      <small class="vg-n">Δεν σας στέλνουμε διαφημίσεις. Το e-mail το χρησιμοποιούμε μόνο για τον κωδικό.</small>
+    </div>
+    <div class="vg-s" id="vg2">
+      <h3>Γράψτε τον κωδικό</h3>
+      <p id="vgP2">Τον στείλαμε στο e-mail σας. Αν δεν τον βλέπετε σε ένα λεπτό, κοιτάξτε και στα «Ανεπιθύμητα».</p>
+      <form id="vgF2" novalidate><label class="vh" for="vgC">Κωδικός 6 ψηφίων</label>
+        <input id="vgC" class="vg-code tnum" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
+        <button class="btn" type="submit" id="vgB2">Δείτε το βίντεο</button></form>
+      <div class="vg-l"><button type="button" id="vgBack">Αλλαγή e-mail</button><span>·</span><button type="button" id="vgAgain">Στείλτε ξανά</button></div>
+    </div>
+    <p class="vg-e" id="vgErr" role="alert"></p>
+  </div>
+</div>
+<div class="demo" id="demo" hidden><b>Προεπισκόπηση</b> · εδώ όλα λειτουργούν κανονικά: ο κωδικός e-mail, η αποστολή υλικού και η πληρωμή με κάρτα είναι πραγματικά.</div>
 
 <div class="rr-sky" aria-hidden="true"><div class="rr-sky-light"></div><div class="rr-beams"><b class="rr-sun"></b><i style="--r:-34deg;--w:9vw;--d:19s;--o:.75"></i><i class="w" style="--r:-21deg;--w:5vw;--d:15s;--o:.9"></i><i style="--r:-9deg;--w:13vw;--d:23s;--o:.55"></i><i class="w" style="--r:4deg;--w:6vw;--d:17s;--o:.85"></i><i style="--r:16deg;--w:10vw;--d:21s;--o:.7"></i><i class="w" style="--r:28deg;--w:4.5vw;--d:14s;--o:.9"></i><i style="--r:39deg;--w:8vw;--d:25s;--o:.6"></i></div><canvas id="skyDust"></canvas><canvas id="skyStars"></canvas><div class="rr-vignette"></div><div class="grain"></div></div>
 <div class="scroll-progress" id="sprog" aria-hidden="true"></div>
@@ -1243,7 +1300,7 @@ html.light .bi small{color:var(--muted)}html.light .bi+.bi{border-top-color:var(
       <div class="vstage" id="stage" hidden>
         <div class="player" id="player">
           <video id="vid" playsinline preload="metadata" controlslist="nodownload" crossorigin="anonymous"></video>
-          <button class="big" id="bigPlay" type="button" aria-label="Παίξτε το βίντεο"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2a1 1 0 0 0 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg></span><small id="vidLen">Δείτε το βίντεο</small></button>
+          <button class="big" id="bigPlay" type="button" aria-label="Παίξτε το βίντεο"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2a1 1 0 0 0 0-1.6l-11-7.2C7.9 3.5 7 4 7 4.8z"/></svg></span><small id="vidLen">Δείτε το βίντεο</small><em class="vlock" id="vLock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>Με κωδικό στο e-mail σας</em></button>
           <span class="slot-who vwho" aria-hidden="true"><i>AM</i>Angelos M · Advon Media</span>
         </div>
         <div class="chap" id="chap"><h3>Κεφάλαια</h3></div>
@@ -1559,19 +1616,31 @@ var CFG = {
   videoJson: 'https://drafts.advonmedia.com/advon-video/ksekinima.json',
   meetings: '',            // e.g. '500+' → kicker «Από 500+ συναντήσεις». Empty = «Από εκατοντάδες συναντήσεις».
   api: '/api/intake',
-  shop: 'https://advonshop.netlify.app/api/start-checkout'   // the card payment (Stripe of the Advon shop)
+  verify: '/api/verify',                                   // the 6-digit e-mail code before the video plays
+  shop: 'https://advonshop.netlify.app/api/start-checkout',  // the card payment (Stripe of the Advon shop)
+  // The preview on drafts.advonmedia.com works for real too (29 Nov 2026): real e-mail code, real uploads,
+  // real card payment. Until advonmedia.com and the shop are published it talks to their free test copies;
+  // after publishing, point these three at https://advonmedia.com/api/... and https://advonshop.netlify.app/api/start-checkout
+  drafts: {
+    api: 'https://ksekinima-v2--advonmediaa.netlify.app/api/intake',
+    verify: 'https://ksekinima-v2--advonmediaa.netlify.app/api/verify',
+    shop: 'https://ksekinima--advonshop.netlify.app/api/start-checkout'
+  }
 };
 /* ================================================= */
 (function(){
 var d=document,h=d.documentElement;h.classList.add('js');
-var LIVE=/(^|\.)advonmedia\.com$/.test(location.hostname)&&location.hostname!=='drafts.advonmedia.com'||/\.netlify\.app$/.test(location.hostname);
-if(!LIVE){d.getElementById('demo').hidden=false;d.body.classList.add('demo-on')}
+var DRAFT=location.hostname==='drafts.advonmedia.com';
+if(DRAFT&&CFG.drafts){CFG.api=CFG.drafts.api;CFG.verify=CFG.drafts.verify;CFG.shop=CFG.drafts.shop}
+var LIVE=/(^|\.)advonmedia\.com$/.test(location.hostname)||/\.netlify\.app$/.test(location.hostname);   // drafts included: everything is real there too
+var SITE=LIVE&&!DRAFT;   // the real advonmedia.com (pixel, own images)
+if(DRAFT){d.getElementById('demo').hidden=false;d.body.classList.add('demo-on')}
 d.getElementById('yr').textContent=new Date().getFullYear();
 if(CFG.meetings)d.getElementById('meetKick').textContent='Από '+CFG.meetings+' συναντήσεις';
 var qs=new URLSearchParams(location.search);
 
 /* ---- Meta pixel: only on the live page, only after «Αποδοχή» on advonmedia.com (same 12-month choice), never for ?me=1 browsers ---- */
-function pixel(){if(!LIVE)return;try{if(localStorage.getItem('advon_me')==='1')return;var raw=localStorage.getItem('advon-consent'),v=null,tm=0;if(!raw)return;try{var j=JSON.parse(raw);v=j&&(j.stats!=null?j.stats:(j.v!=null?j.v:j.all));tm=+(j&&(j.t||j.at))||0}catch(e){v=raw}
+function pixel(){if(!SITE)return;try{if(localStorage.getItem('advon_me')==='1')return;var raw=localStorage.getItem('advon-consent'),v=null,tm=0;if(!raw)return;try{var j=JSON.parse(raw);v=j&&(j.stats!=null?j.stats:(j.v!=null?j.v:j.all));tm=+(j&&(j.t||j.at))||0}catch(e){v=raw}
   if(tm&&Date.now()-tm>365*864e5)return;if(!(v===true||v==='yes'||v==='all'||v==='granted'))return}catch(e){return}
   var f=window,n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];
   var sc=document.createElement('script');sc.async=true;sc.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(sc);fbq('init','1294424308606812');fbq('track','PageView')}
@@ -1676,7 +1745,7 @@ addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationF
 (function(){
   var root=d.getElementById('rvs');if(!root)return;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,SLIDE_MS=3200;
-  var IMGBASE=LIVE?'':'https://advonmedia.com';
+  var IMGBASE=SITE?'':'https://advonmedia.com';
   var STAR='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',GG='<svg viewBox="0 0 48 48" class="" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
   var COLORS=['#F44336','#E91E63','#9C27B0','#673AB7','#3F51B5','#2196F3','#039BE5','#0097A7','#00796B','#43A047','#7CB342','#EF6C00','#F4511E','#795548','#607D8B'];
   function color(n){var h=0;for(var k=0;k<n.length;k++)h=(h*31+n.charCodeAt(k))>>>0;return COLORS[h%COLORS.length]}
@@ -1790,7 +1859,7 @@ addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationF
 /* ---- video: appears when the JSON exists (or ?video=<mp4 url> to test) ---- */
 function fmt(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function showVideo(cfg){
-  if(!cfg||!cfg.src){if(!LIVE||qs.has('slot')){d.getElementById('slot').hidden=false;d.getElementById('glance').hidden=true}return}
+  if(!cfg||!cfg.src){if(DRAFT||qs.has('slot')){d.getElementById('slot').hidden=false;d.getElementById('glance').hidden=true}return}
   var v=d.getElementById('vid'),stage=d.getElementById('stage'),pl=d.getElementById('player'),big=d.getElementById('bigPlay'),ch=d.getElementById('chap');
   v.src=cfg.src;if(cfg.poster)v.poster=cfg.poster;
   if(cfg.captions){var tr=d.createElement('track');tr.kind='captions';tr.srclang='el';tr.label='Ελληνικά';tr.src=cfg.captions;tr.default=true;v.appendChild(tr)}
@@ -1802,11 +1871,41 @@ function showVideo(cfg){
   C.forEach(function(c,i){var b=d.createElement('button');b.type='button';b.innerHTML='<span class="n">'+(i+1)+'</span><span></span><span class="t tnum">'+fmt(c.t)+'</span>';b.children[1].textContent=c.title;
     b.onclick=function(){v.currentTime=c.t;v.play()};ch.appendChild(b)});
   var btns=[].slice.call(ch.querySelectorAll('button'));
-  big.onclick=function(){v.play()};
+  btns.forEach(function(b,i){var go0=b.onclick;b.onclick=function(){if(open())go0();else gate(function(){v.currentTime=C[i].t;v.play()})}});
+  big.onclick=function(){if(open())v.play();else gate(function(){v.play()})};
   v.addEventListener('play',function(){pl.classList.add('playing');v.controls=true});
   v.addEventListener('timeupdate',function(){var k=-1;C.forEach(function(c,i){if(v.currentTime>=c.t-.2)k=i});btns.forEach(function(b,i){b.classList.toggle('on',i===k)})});
   v.addEventListener('ended',function(){pl.classList.remove('playing');var t=d.getElementById('ksekiname');t&&t.scrollIntoView({behavior:'smooth'})});
 }
+/* ---- the e-mail code before the video (29 Nov 2026) ---- */
+var VK='adv-ks-vid',vT=null,vNext=null;
+function open(){try{var k=JSON.parse(localStorage.getItem(VK)||'null');return!!(k&&k.email&&k.at>Date.now()-30*864e5)}catch(e){return false}}
+function lockUi(){var l=d.getElementById('vLock');if(l)l.hidden=open()}
+lockUi();
+var G=d.getElementById('vgate'),gE=d.getElementById('vgE'),gC=d.getElementById('vgC'),gErr=d.getElementById('vgErr');
+function gStep(n){d.getElementById('vg1').classList.toggle('on',n===1);d.getElementById('vg2').classList.toggle('on',n===2);gErr.textContent='';setTimeout(function(){(n===1?gE:gC).focus()},60)}
+function gate(next){vNext=next;var ke=val('f-email');if(ke&&!gE.value)gE.value=ke;G.hidden=false;d.body.classList.add('vg-on');gStep(vT?2:1)}
+function gClose(){G.hidden=true;d.body.classList.remove('vg-on')}
+d.getElementById('vgX').onclick=gClose;G.addEventListener('click',function(e){if(e.target===G)gClose()});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!G.hidden)gClose()});
+function vpost(body){return fetch(CFG.verify,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok)throw Object.assign(new Error(j.error||'net'),{code:j.error||'net'});return j})})}
+var GMSG={bad_email:'Το e-mail δεν φαίνεται σωστό. Ελέγξτε το και ξαναδοκιμάστε.',too_many:'Πολλές προσπάθειες. Περιμένετε λίγα λεπτά και ξαναδοκιμάστε.',wrong_code:'Ο κωδικός δεν είναι σωστός. Ελέγξτε τον και ξαναδοκιμάστε.',expired:'Ο κωδικός έληξε. Πατήστε «Στείλτε ξανά».',net:'Κάτι δεν πήγε καλά με τη σύνδεση. Ξαναδοκιμάστε.'};
+function gFail(e){gErr.textContent=GMSG[e.code]||GMSG.net}
+function gSend(){var em=(gE.value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){gErr.textContent=GMSG.bad_email;gE.focus();return}
+  var b=d.getElementById('vgB1');b.disabled=true;b.textContent='Στέλνουμε…';
+  vpost({action:'send',email:em,lang:'el',purpose:'video'}).then(function(j){vT=j.token;d.getElementById('vgP2').textContent='Τον στείλαμε στο '+em+'. Αν δεν τον βλέπετε σε ένα λεπτό, κοιτάξτε και στα «Ανεπιθύμητα».';gC.value='';gStep(2)})
+    .catch(gFail).then(function(){b.disabled=false;b.textContent='Στείλτε μου τον κωδικό'})}
+d.getElementById('vgF1').addEventListener('submit',function(e){e.preventDefault();gSend()});
+d.getElementById('vgAgain').onclick=function(){vT=null;gStep(1);gSend()};
+d.getElementById('vgBack').onclick=function(){vT=null;gStep(1)};
+gC.addEventListener('input',function(){gC.value=gC.value.replace(/\D/g,'').slice(0,6);gErr.textContent='';if(gC.value.length===6)d.getElementById('vgF2').requestSubmit()});
+d.getElementById('vgF2').addEventListener('submit',function(e){e.preventDefault();var code=gC.value.replace(/\D/g,'');if(code.length!==6){gErr.textContent='Γράψτε και τα 6 ψηφία του κωδικού.';return}
+  var b=d.getElementById('vgB2');b.disabled=true;b.textContent='Ελέγχουμε…';
+  vpost({action:'check',token:vT,code:code,purpose:'video'}).then(function(j){
+    try{localStorage.setItem(VK,JSON.stringify({email:j.email,verified:j.verified||'',at:Date.now()}))}catch(e){}
+    var fe=d.getElementById('f-email');if(fe&&!fe.value)fe.value=j.email;
+    gClose();lockUi();var n=vNext;vNext=null;n&&n()})
+    .catch(gFail).then(function(){b.disabled=false;b.textContent='Δείτε το βίντεο'})});
 var qv=qs.get('video');
 if(qv&&/^https:\/\//.test(qv))showVideo({src:qv,chapters:[{t:0,title:'Δοκιμή'}]});
 else{var ac=window.AbortController?new AbortController():null;var tm=setTimeout(function(){ac&&ac.abort()},4000);

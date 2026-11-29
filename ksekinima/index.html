@@ -1246,9 +1246,65 @@ html.light .vg-x{color:var(--muted)}html.light .vg-x:hover{background:#f1f4f8;co
 html.light .vg-l{color:var(--muted)}html.light .vg-l button{color:#0a7fb0}html.light .vg-e{color:#c62839}
 @media (max-width:640px){.vlock{bottom:40px;font-size:11.5px}.vg{place-items:end center;padding:0}.vg-card{border-radius:24px 24px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.vg,.vg-card{animation:none}}
+
+/* ===== v11 — no waiting between steps + the «we're moving on» screen (29 Nov 2026) ===== */
+.savenote{display:flex;align-items:center;gap:8px;max-height:0;opacity:0;overflow:hidden;margin:0;font-size:13.5px;font-weight:600;color:var(--ink-3,rgba(255,255,255,.72));transition:max-height .3s ease,opacity .3s ease,margin .3s ease}
+.savenote.on{max-height:60px;opacity:1;margin:0 0 14px}
+.savenote.ok{color:#5fd39a}.savenote.bad{color:#ff8a95}
+.savenote button{border:0;background:none;color:#8BE0FC;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px}
+.savenote .sp{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:pwSpin .8s linear infinite;flex:none}
+.savenote .ck{width:16px;height:16px;border-radius:50%;background:#2fbf7a;flex:none;position:relative}
+.savenote .ck::after{content:"";position:absolute;left:5px;top:3px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pw[hidden]{display:none}
+.pw{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:18px;background:rgba(3,6,10,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .25s ease}
+.pw.in{opacity:1}
+.pw-card{width:min(440px,100%);padding:30px 26px 22px;border-radius:24px;background:linear-gradient(170deg,#0f1722,#080c12);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px -20px rgba(0,0,0,.7);color:#fff;text-align:center;transform:translateY(14px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pw.in .pw-card{transform:none}
+.pw-logo{position:relative;width:84px;height:84px;margin:0 auto 14px;display:grid;place-items:center}
+.pw-logo img{width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 0 28px rgba(71,200,245,.45)}
+.pw-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(71,200,245,.18);border-top-color:#47C8F5;border-right-color:#8BE0FC;animation:pwSpin 1.1s linear infinite}
+@keyframes pwSpin{to{transform:rotate(360deg)}}
+.pw-t{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.pw-s{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.pw-s li{display:flex;align-items:center;gap:12px;font-size:15px;color:rgba(255,255,255,.45);transition:color .3s ease}
+.pw-s li[hidden]{display:none}
+.pw-s li span{display:flex;flex-direction:column}
+.pw-s li small{font-size:12.5px;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+.pw-s li i{position:relative;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.18);transition:background .3s ease,border-color .3s ease}
+.pw-s li.run{color:#fff}
+.pw-s li.run i{border-color:rgba(71,200,245,.25);border-top-color:#47C8F5;animation:pwSpin .8s linear infinite}
+.pw-s li.ok{color:rgba(255,255,255,.88)}
+.pw-s li.ok i{background:#2fbf7a;border-color:#2fbf7a;animation:pwPop .35s cubic-bezier(.3,1.6,.5,1)}
+.pw-s li.ok i::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+@keyframes pwPop{from{transform:scale(.4)}to{transform:none}}
+.pw-bar{height:4px;margin:20px 0 0;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.pw-bar i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(.04);background:linear-gradient(90deg,#1C6FD8,#47C8F5,#8BE0FC);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pw-n{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.55)}
+.pw-n svg{width:14px;height:14px}
+body.pw-on{overflow:hidden}
+html.light .pw-card{background:#fff;color:var(--ink);border-color:var(--line-2)}
+html.light .pw-s li{color:var(--muted)}html.light .pw-s li.run,html.light .pw-s li.ok{color:var(--ink)}
+html.light .pw-s li small,html.light .pw-n{color:var(--muted)}html.light .pw-s li i{border-color:var(--line-2)}
+html.light .pw-bar{background:#eef1f5}
+@media (max-width:640px){.pw{place-items:end center;padding:0}.pw-card{border-radius:24px 24px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.pw-ring,.pw-s li.run i,.savenote .sp{animation-duration:2.4s}.pw,.pw-card{transition:none}}
 </style>
 </head>
 <body>
+<div class="pw" id="pw" hidden role="status" aria-live="polite">
+  <div class="pw-card">
+    <div class="pw-logo"><span class="pw-ring"></span><img src="img/advon-logo-116.webp" width="58" height="58" alt=""></div>
+    <h3 class="pw-t">Ετοιμάζουμε την παραγγελία σας</h3>
+    <ol class="pw-s">
+      <li data-k="files"><i></i><span>Ανεβαίνουν τα αρχεία σας<small></small></span></li>
+      <li data-k="save"><i></i><span>Αποθηκεύουμε τα στοιχεία και το υλικό σας</span></li>
+      <li data-k="pay"><i></i><span>Ετοιμάζουμε την ασφαλή πληρωμή</span></li>
+      <li data-k="go"><i></i><span>Σας μεταφέρουμε στη σελίδα πληρωμής</span></li>
+    </ol>
+    <div class="pw-bar"><i></i></div>
+    <p class="pw-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Μην κλείσετε τη σελίδα · λίγα δευτερόλεπτα</p>
+  </div>
+</div>
 <div class="vg" id="vgate" hidden role="dialog" aria-modal="true" aria-labelledby="vgT">
   <div class="vg-card">
     <button class="vg-x" type="button" id="vgX" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1391,7 +1447,7 @@ html.light .vg-l{color:var(--muted)}html.light .vg-l button{color:#0a7fb0}html.l
         </div>
 
         <!-- 2 -->
-        <div class="pane" data-p="2">
+        <div class="pane" data-p="2"><p class="savenote" id="saveNote" aria-live="polite"></p>
           <h3>Το υλικό σας</h3>
           <p class="ph">Ανεβάστε ό,τι έχετε, όπως το έχετε. Δεν χρειάζεται να είναι τέλειο.</p>
           <div class="ups">
@@ -1922,9 +1978,9 @@ try{var keep=JSON.parse(localStorage.getItem('adv-ks')||'null');if(keep&&keep.at
 function val(id){return(d.getElementById(id).value||'').trim()}
 function go(n){S.step=n;S.max=Math.max(S.max,n);
   panes.forEach(function(p){p.classList.toggle('on',+p.dataset.p===n)});
-  tabs.forEach(function(t){var k=+t.dataset.s;t.classList.toggle('on',k===n);t.classList.toggle('done',k<n);t.disabled=k>S.max||!S.id&&k>1&&LIVE;t.setAttribute('aria-selected',k===n)});
+  tabs.forEach(function(t){var k=+t.dataset.s;t.classList.toggle('on',k===n);t.classList.toggle('done',k<n);t.disabled=k>S.max||!S.started&&k>1&&LIVE;t.setAttribute('aria-selected',k===n)});
   var top=d.getElementById('fcard').getBoundingClientRect().top;if(top<0||top>innerHeight*.5)d.getElementById('fcard').scrollIntoView({behavior:'smooth',block:'start'});
-  if(n===4)recap();
+  if(n===4){fx(4,'');recap()}
 }
 tabs.forEach(function(t){t.onclick=function(){if(!t.disabled)go(+t.dataset.s)}});
 [].forEach.call(d.querySelectorAll('[data-back]'),function(b){b.onclick=function(){go(+b.dataset.back)}});
@@ -1945,13 +2001,24 @@ function post(body,q){return fetch(CFG.api+(q||''),{method:'POST',headers:{'Cont
 d.getElementById('go1').onclick=function(){
   if(!check1())return;fx(1,'');var b=this,c=contact();
   try{localStorage.setItem('adv-ks',JSON.stringify(Object.assign({at:Date.now()},c)))}catch(e){}
-  if(S.id){go(2);return}
-  if(!LIVE){S.id='demo-'+Date.now();go(2);flush();return}
-  b.disabled=true;b.firstChild.textContent='Μια στιγμή… ';
-  post({action:'start',kind:'start',contact:c,options:options(),website_url:val('hp')}).then(function(j){S.id=j.id;px('Lead',{content_name:'ksekinima'},'ks-l-'+j.id);go(2);flush()}).catch(function(e){
-    fx(1,e.message==='too many submissions, try later'?'Πολλές προσπάθειες από αυτή τη σύνδεση. Δοκιμάστε ξανά σε λίγο.':'Δεν μπορέσαμε να σώσουμε τα στοιχεία. Ελέγξτε τη σύνδεσή σας και πατήστε ξανά.');
-  }).then(function(){b.disabled=false;b.firstChild.textContent='Συνέχεια στο υλικό '});
+  if(S.id||S.startP){go(2);return}
+  if(!LIVE){S.id='demo-'+Date.now();S.started=true;go(2);flush();return}
+  S.started=true;go(2);startSave(c);   // no waiting: the next step opens at once, the details are saved behind it
 };
+/* the first save (contact → our Board) runs in the background; uploads start the moment it has an id */
+function startSave(c){var sv=d.getElementById('saveNote');
+  if(sv){sv.className='savenote on';sv.innerHTML='<i class="sp"></i>Αποθηκεύονται τα στοιχεία σας…'}
+  S.startP=post({action:'start',kind:'start',contact:c||contact(),options:options(),website_url:val('hp')}).then(function(j){
+    S.id=j.id;px('Lead',{content_name:'ksekinima'},'ks-l-'+j.id);flush();
+    if(sv){sv.className='savenote on ok';sv.innerHTML='<i class="ck"></i>Τα στοιχεία σας αποθηκεύτηκαν';setTimeout(function(){sv.classList.remove('on')},2600)}
+    return j.id}).catch(function(e){S.startP=null;
+    if(sv){sv.className='savenote on bad';sv.innerHTML='Δεν σώθηκαν ακόμη τα στοιχεία σας. <button type="button" id="saveRetry">Δοκιμή ξανά</button>';var r=d.getElementById('saveRetry');if(r)r.onclick=function(){startSave()}}
+    throw e});
+  S.startP.catch(function(){});return S.startP}
+/* wake both servers the first time someone touches the form, so the real calls answer fast */
+var warmed=false;function warm(){if(warmed||!LIVE)return;warmed=true;
+  try{fetch(CFG.api+'?ping=1',{mode:'no-cors',cache:'no-store'}).catch(function(){});fetch(CFG.shop,{mode:'no-cors',cache:'no-store'}).catch(function(){})}catch(e){}}
+d.getElementById('fcard').addEventListener('focusin',warm);d.getElementById('fcard').addEventListener('pointerdown',warm);
 d.getElementById('go2').onclick=function(){fx(2,'');go(3)};
 d.getElementById('go3').onclick=function(){go(4)};
 
@@ -2046,21 +2113,45 @@ form.addEventListener('submit',function(e){e.preventDefault();if(sending)return;
   var c=contact(),o=options(),b=d.getElementById('go4');
   var hasMat=S.files.some(function(f){return!f.gone&&f.st!=='bad'})||o.links||o.nothing||val('f-note');
   if(!hasMat){fx(4,'Ανεβάστε κάποιο υλικό, βάλτε ένα link προφίλ, ή τσεκάρετε «Δεν έχω υλικό τώρα» στο βήμα 2.');return}
-  sending=true;b.disabled=true;b.querySelector('#go4t').textContent='Ανεβαίνουν τα αρχεία… ';
-  function finish(){pendingDone=null;b.querySelector('#go4t').textContent='Αποθήκευση… ';
+  sending=true;b.disabled=true;
+  var up=S.files.filter(function(f){return!f.gone&&f.st!=='bad'}).length;
+  PW.open(up);
+  function fail(err){sending=false;b.disabled=false;sum();PW.close();fx(4,err&&err.pay?err.message:'Κάτι δεν πήγε καλά με την αποθήκευση. Πατήστε ξανά — τα στοιχεία σας δεν χάθηκαν.')}
+  function finish(){pendingDone=null;PW.step('save');
     var files=S.files.filter(function(f){return!f.gone&&f.st==='ok'}).map(function(f){return{sha:f.res.sha,name:f.res.name,bytes:f.res.bytes,type:f.res.type,original:f.file.name,kind:f.k}});
-    // 1) save everything (so nothing is lost if they don't pay), 2) go to the card payment
-    var p=LIVE?post({kind:'start',contact:c,options:o,note:val('f-note'),files:files},'?id='+encodeURIComponent(S.id)+'&done=1'):new Promise(function(r){setTimeout(r,600)});
-    p.then(function(){try{localStorage.setItem('adv-ks-pay',JSON.stringify({at:Date.now(),id:S.id,c:c,express:S.express,extras:S.extras,tot:tot(),afm:o.afm,epo:o.eponymia,files:files.length}))}catch(e){}return pay(S.id,c,S.express,o.afm,o.eponymia)})
-     .catch(function(err){sending=false;b.disabled=false;sum();fx(4,err&&err.pay?err.message:'Κάτι δεν πήγε καλά με την αποθήκευση. Πατήστε ξανά — τα στοιχεία σας δεν χάθηκαν.')})}
-  if(busy||queue.length)pendingDone=finish;else finish();
+    try{localStorage.setItem('adv-ks-pay',JSON.stringify({at:Date.now(),id:S.id,c:c,express:S.express,extras:S.extras,tot:tot(),afm:o.afm,epo:o.eponymia,files:files.length}))}catch(e){}
+    // save everything AND prepare the card page at the same time (the shop does not need the save to finish)
+    var p1=LIVE?post({kind:'start',contact:c,options:o,note:val('f-note'),files:files},'?id='+encodeURIComponent(S.id)+'&done=1'):new Promise(function(r){setTimeout(r,700)});
+    var p2=pay(S.id,c,S.express,o.afm,o.eponymia);
+    p1.then(function(){PW.done('save')},function(){});p2.then(function(){PW.done('pay')},function(){});
+    Promise.all([p1,p2]).then(function(r){PW.step('go');setTimeout(function(){location.href=r[1]},420)}).catch(fail)}
+  function afterStart(){if(busy||queue.length){PW.step('files');pendingDone=finish}else finish()}
+  if(S.id||!LIVE)afterStart();
+  else (S.startP||startSave()).then(afterStart,fail);
 });
+/* ---- the «we're moving on» screen while we save and prepare the payment ---- */
+var PW=(function(){var el=d.getElementById('pw'),t0=0,tick=null;
+  function li(k){return el.querySelector('[data-k="'+k+'"]')}
+  function bar(){var on=[].slice.call(el.querySelectorAll('.pw-s li')).filter(function(x){return!x.hidden}),dn=on.filter(function(x){return x.classList.contains('ok')}).length,run=on.some(function(x){return x.classList.contains('run')});
+    el.querySelector('.pw-bar i').style.transform='scaleX('+Math.min(.98,(dn+(run?.5:0))/on.length)+')'}
+  return{
+    open:function(files){t0=Date.now();el.hidden=false;d.body.classList.add('pw-on');
+      [].forEach.call(el.querySelectorAll('.pw-s li'),function(x){x.className='';});
+      li('files').hidden=!files;li('files').querySelector('small').textContent=files?files+(files===1?' αρχείο':' αρχεία'):'';
+      el.querySelector('.pw-t').textContent='Ετοιμάζουμε την παραγγελία σας';li('save').className='run';if(files)li('files').className='run';bar();
+      clearInterval(tick);tick=setInterval(function(){if(!li('files').classList.contains('run'))return;var n=S.files.filter(function(f){return!f.gone&&f.st==='ok'}).length,m=S.files.filter(function(f){return!f.gone&&f.st!=='bad'}).length;li('files').querySelector('small').textContent=n+' / '+m}, 300);
+      requestAnimationFrame(function(){el.classList.add('in')})},
+    step:function(k){if(k==='files'){li('files').className='run'}
+      if(k==='save'){if(!li('files').hidden){li('files').className='ok';var nn=S.files.filter(function(f){return!f.gone&&f.st==='ok'}).length;li('files').querySelector('small').textContent=nn+(nn===1?' αρχείο':' αρχεία')}li('save').className=li('save').className||'run';li('pay').className=li('pay').className||'run'}
+      if(k==='go'){li('go').className='run';el.querySelector('.pw-t').textContent='Σας μεταφέρουμε στην ασφαλή πληρωμή'}bar()},
+    done:function(k){li(k).className='ok';bar()},
+    close:function(){clearInterval(tick);el.classList.remove('in');d.body.classList.remove('pw-on');setTimeout(function(){el.hidden=true},250)}}})();
 /* ---- card payment: the Advon shop creates the payment (fixed prices on its server) and sends them to the secure card page ---- */
 function pay(id,c,express,afm,epo){
-  if(!LIVE){return new Promise(function(r){setTimeout(function(){location.href=location.pathname+'?paid=1&id='+encodeURIComponent(id)+'&demo=1'},500);r()})}
+  if(!LIVE){return new Promise(function(r){setTimeout(function(){r(location.pathname+'?paid=1&id='+encodeURIComponent(id)+'&demo=1')},500)})}
   var back=location.origin+'/ksekinima/';px('InitiateCheckout',{content_name:'ksekinima',value:tot(),currency:'EUR'},'ks-c-'+id);
   return fetch(CFG.shop,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({intake:id,back:back,express:!!express,extras:S.extras,terms:true,customer:{name:c.name,email:c.email,phone:c.phone,afm:afm||'',company:epo||''}})})
-    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.url)throw Object.assign(new Error((j&&j.error?j.error+' ':'')+'Τα στοιχεία και το υλικό σας κρατήθηκαν — δοκιμάστε ξανά ή θα σας καλέσουμε εμείς.'),{pay:1});location.href=j.url})});
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.url)throw Object.assign(new Error((j&&j.error?j.error+' ':'')+'Τα στοιχεία και το υλικό σας κρατήθηκαν — δοκιμάστε ξανά ή θα σας καλέσουμε εμείς.'),{pay:1});return j.url})});
 }
 /* ---- back from the payment page ---- */
 (function(){
